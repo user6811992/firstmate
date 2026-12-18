@@ -1,0 +1,21 @@
+=== Scenario: lifecycle hook receiver (real fm-quarscope-hook.sh + fm-busy-event.sh) ===
+after turn_start: busy quarscope-hook
+after turn_end complete: idle quarscope-hook turn-ended=yes
+after turn_end cancelled: idle quarscope-hook turn-ended=no
+after turn_end error: idle quarscope-hook turn-ended=no
+after stale-gen turn_start: busy fm-spawn
+
+=== Scenario: identity precedence and adversarial process matching (real scripts) ===
+native quarscope with CLAUDECODE=1 => quarscope
+unrelated quarscope-helper ancestry => comm pi (not quarscope)
+QUARSCOPE_HARNESS=1 + CLAUDECODE=1 (ancestry blinded) => quarscope
+node /x/quarscope-harness/src/index.js --tui => match
+node /x/bin/quarscope-harness --tui => match
+node /x/other/src/index.js --quarscope => no-match
+node /x/other.js /tmp/quarscope-harness/src/index.js => no-match
+real /proc argv unrelated node (later quarscope path arg) => not-claimed
+real /proc argv node entry quarscope-harness/src/index.js => claimed
+
+=== Scenario: tmux liveness on a private socket (real fm-backend.sh, real node processes) ===
+quarscope node entry window => alive
+unrelated node with later quarscope path arg window => ambiguous

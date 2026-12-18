@@ -1,0 +1,18 @@
+=== Scenario: worker-only and launch-precondition refusals before launch (real fm-spawn.sh/fm-control.sh/fm-supervision-instructions.sh) ===
+secondmate refusal: error: quarscope is a verified crewmate/scout adapter only and cannot run a secondmate; it has no primary supervision protocol. Select a harness verified for secondmates.
+non-tmux refusal: error: quarscope is verified on the tmux backend only; backend=herdr is unsupported
+env-i refusal: error: quarscope cannot launch under config/launch-env-allowlist: its lifecycle and backend environment have not been verified under env -i. Remove that file or select another harness.
+missing executable refusal: error: quarscope-harness executable not found on PATH
+no tmux endpoint calls before refusal
+primary supervision refusal: error: quarscope is a crewmate/scout adapter only; primary supervision is unsupported
+quarscope-harness available path during refusal scenario: {run-worktree}/.qs-npm.WC9xMf/bin/quarscope-harness
+
+=== Scenario: relaunch preflight refuses before stopping old worker (real fm-control.sh) ===
+relaunch herdr refusal: error: quarscope is verified on the tmux backend only; backend=herdr is unsupported
+task record unchanged
+no relaunch transaction opened
+relaunch allowlist refusal: error: quarscope cannot launch under config/launch-env-allowlist: its lifecycle and backend environment have not been verified under env -i. Remove that file or select another harness.
+task record unchanged
+relaunch missing-executable refusal: error: quarscope-harness executable not found on PATH
+no relaunch transaction opened
+no tmux endpoint calls during relaunch refusals
